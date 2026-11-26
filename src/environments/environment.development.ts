@@ -6,5 +6,7 @@ export const environment = {
 
   spaceManagementApiUrl: '/api/v1',
 
-  iotMonitoringApiUrl: 'http://localhost:8082/api/v1'
+  iotMonitoringApiUrl: 'http://localhost:8082/api/v1',
+
+  paymentApiUrl: '/payment-api/v1'
 };

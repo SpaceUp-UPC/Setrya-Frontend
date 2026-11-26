@@ -1,5 +1,6 @@
 {
   "common": {
+    "retry": "Reintentar",
     "appName": "Setrya",
     "signOut": "Cerrar sesión",
     "english": "Inglés",
@@ -11,6 +12,7 @@
   },
 
   "navigation": {
+    "payments": "Pagos y facturas",
     "dashboard": "Panel principal",
     "spaces": "Mis espacios",
     "temperature": "Temperatura",
@@ -54,6 +56,37 @@
     "pendingTitle": "Panel del implementador",
     "pendingDescription": "Has iniciado sesión correctamente. El panel de implementadores se encuentra en desarrollo.",
     "signedInAs": "Sesión iniciada como:"
+  },
+
+  "payments": {
+    "title": "Pagos y facturas",
+    "subtitle": "Inicia pagos de prueba por espacio y descarga tus facturas.",
+    "projectPayments": "Pagos por espacio",
+    "project": "Espacio",
+    "selectProject": "Selecciona un espacio",
+    "amount": "Monto en soles",
+    "invalidAmount": "Ingresa un monto válido con hasta dos decimales.",
+    "start": "Iniciar pago",
+    "confirm": "Confirmar pago de prueba",
+    "created": "El pago está pendiente. Confírmalo para continuar.",
+    "createError": "No se pudo confirmar la creación del pago. Revisa el historial antes de volver a intentarlo.",
+    "confirmed": "Pago completado. La factura aparecerá en Mis facturas.",
+    "rejected": "La pasarela rechazó el pago.",
+    "confirmError": "No se pudo verificar la confirmación. Revisa el estado del pago.",
+    "loadingHistory": "Cargando pagos…",
+    "historyError": "No se pudo cargar el historial de pagos.",
+    "emptyHistory": "Aún no hay pagos para este espacio.",
+    "invoices": "Mis facturas",
+    "loadingInvoices": "Cargando facturas…",
+    "invoicesError": "No se pudieron cargar tus facturas.",
+    "emptyInvoices": "Aún no tienes facturas.",
+    "download": "Descargar PDF",
+    "downloadError": "No se pudo descargar la factura.",
+    "status": {
+      "PENDING": "Pendiente",
+      "COMPLETED": "Completado",
+      "FAILED": "Rechazado"
+    }
   },
 
   "spaces": {

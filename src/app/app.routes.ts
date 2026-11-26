@@ -99,6 +99,14 @@ export const routes: Routes = [
       },
 
       {
+        path: 'payments',
+        loadComponent: () =>
+          import(
+            './contexts/payment-management/presentation/pages/payments-page/payments-page'
+          ).then(m => m.PaymentsPage)
+      },
+
+      {
         path: '',
         pathMatch: 'full',
         redirectTo: 'dashboard'

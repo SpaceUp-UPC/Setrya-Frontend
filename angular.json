@@ -72,7 +72,8 @@
               "buildTarget": "setrya-web-app:build:production"
             },
             "development": {
-              "buildTarget": "setrya-web-app:build:development"
+              "buildTarget": "setrya-web-app:build:development",
+              "proxyConfig": "src/proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"

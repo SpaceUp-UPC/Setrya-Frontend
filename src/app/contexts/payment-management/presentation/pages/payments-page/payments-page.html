@@ -1,0 +1,116 @@
+<header>
+  <h1>{{ 'payments.title' | translate }}</h1>
+  <p>{{ 'payments.subtitle' | translate }}</p>
+</header>
+
+<section class="ds-card" [attr.aria-busy]="spacesLoading() || historyLoading() || saving()">
+  <h2>{{ 'payments.projectPayments' | translate }}</h2>
+  @if (spacesLoading()) {
+    <p role="status">{{ 'spaces.loading' | translate }}</p>
+  } @else if (spacesError()) {
+    <p role="alert">{{ 'spaces.loadError' | translate }}</p>
+    <button type="button" class="ds-button ds-button--secondary" (click)="loadSpaces()">
+      {{ 'common.retry' | translate }}
+    </button>
+  } @else if (!spaces().length) {
+    <p>{{ 'spaces.empty' | translate }}</p>
+    <a routerLink="/spaces">{{ 'navigation.spaces' | translate }}</a>
+  } @else {
+    <label class="field">
+      {{ 'payments.project' | translate }}
+      <select class="ds-input" #project [value]="projectId()" (change)="selectProject(project.value)"
+        [disabled]="historyLoading() || saving()">
+        <option value="">{{ 'payments.selectProject' | translate }}</option>
+        @for (space of spaces(); track space.id) {
+          <option [value]="space.id">{{ space.name }}</option>
+        }
+      </select>
+    </label>
+    @if (projectId()) {
+      @if (!historyLoading() && !historyError()) {
+        <form (ngSubmit)="create()" class="form-grid">
+          <label class="field">
+            {{ 'payments.amount' | translate }}
+            <input class="ds-input" type="number" min="0" step="0.01" inputmode="decimal"
+              required [formControl]="amount" [readOnly]="saving()">
+          </label>
+          <button class="ds-button ds-button--primary" type="submit" [disabled]="saving()">
+            {{ 'payments.start' | translate }}
+          </button>
+        </form>
+        @if (amount.touched && amount.invalid) {
+          <p role="alert">{{ 'payments.invalidAmount' | translate }}</p>
+        }
+      }
+
+      @if (paymentMessage()) {
+        <p role="status">{{ paymentMessage() | translate }}</p>
+      }
+      @if (historyLoading()) {
+        <p role="status">{{ 'payments.loadingHistory' | translate }}</p>
+      } @else if (historyError()) {
+        <p role="alert">{{ 'payments.historyError' | translate }}</p>
+        <button type="button" class="ds-button ds-button--secondary" (click)="loadPayments()">
+          {{ 'common.retry' | translate }}
+        </button>
+      } @else {
+        <ul class="entries">
+          @for (payment of payments(); track payment.id) {
+            <li>
+              <div>
+                <strong>{{ payment.amount | currency: payment.currency }}</strong>
+                <p>{{ payment.createdAt | date: 'short' }}</p>
+                @if (payment.failureReason) {
+                  <p>{{ payment.failureReason }}</p>
+                }
+              </div>
+              <div class="actions">
+                <span class="ds-status" [class.ds-status--warning]="payment.status === 'PENDING'"
+                  [class.ds-status--success]="payment.status === 'COMPLETED'"
+                  [class.ds-status--critical]="payment.status === 'FAILED'">
+                  {{ ('payments.status.' + payment.status) | translate }}
+                </span>
+                @if (payment.status === 'PENDING') {
+                  <button type="button" class="ds-button ds-button--primary" [disabled]="saving()"
+                    (click)="confirm(payment)">{{ 'payments.confirm' | translate }}</button>
+                }
+              </div>
+            </li>
+          } @empty {
+            <li>{{ 'payments.emptyHistory' | translate }}</li>
+          }
+        </ul>
+      }
+    }
+  }
+</section>
+
+<section class="ds-card" [attr.aria-busy]="invoicesLoading() || downloading()">
+  <h2>{{ 'payments.invoices' | translate }}</h2>
+  @if (invoiceMessage()) {
+    <p role="alert">{{ invoiceMessage() | translate }}</p>
+  }
+  @if (invoicesLoading()) {
+    <p role="status">{{ 'payments.loadingInvoices' | translate }}</p>
+  } @else if (invoicesError()) {
+    <p role="alert">{{ 'payments.invoicesError' | translate }}</p>
+    <button type="button" class="ds-button ds-button--secondary" (click)="loadInvoices()">
+      {{ 'common.retry' | translate }}
+    </button>
+  } @else {
+    <ul class="entries">
+      @for (invoice of invoices(); track invoice.id) {
+        <li>
+          <div>
+            <strong>{{ invoice.invoiceNumber }}</strong>
+            <p>{{ invoice.issuedAt | date: 'short' }}</p>
+          </div>
+          <button type="button" class="ds-button ds-button--secondary" [disabled]="downloading()"
+            (click)="download(invoice)">{{ 'payments.download' | translate }}</button>
+        </li>
+      } @empty {
+        <li>{{ 'payments.emptyInvoices' | translate }}</li>
+      }
+    </ul>
+  }
+</section>

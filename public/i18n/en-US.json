@@ -1,5 +1,6 @@
 {
   "common": {
+    "retry": "Try again",
     "appName": "Setrya",
     "signOut": "Sign out",
     "english": "English",
@@ -11,6 +12,7 @@
   },
 
   "navigation": {
+    "payments": "Payments and invoices",
     "dashboard": "Dashboard",
     "spaces": "My spaces",
     "temperature": "Temperature",
@@ -54,6 +56,37 @@
     "pendingTitle": "Implementer dashboard",
     "pendingDescription": "You have signed in successfully. The implementer dashboard is under development.",
     "signedInAs": "Signed in as:"
+  },
+
+  "payments": {
+    "title": "Payments and invoices",
+    "subtitle": "Start test payments for your spaces and download your invoices.",
+    "projectPayments": "Payments by space",
+    "project": "Space",
+    "selectProject": "Select a space",
+    "amount": "Amount in Peruvian soles",
+    "invalidAmount": "Enter a valid amount with up to two decimal places.",
+    "start": "Start payment",
+    "confirm": "Confirm test payment",
+    "created": "The payment is pending. Confirm it to continue.",
+    "createError": "Payment creation could not be verified. Check your history before trying again.",
+    "confirmed": "Payment completed. The invoice will appear in My invoices.",
+    "rejected": "The payment gateway declined the payment.",
+    "confirmError": "Confirmation could not be verified. Check the payment status.",
+    "loadingHistory": "Loading payments…",
+    "historyError": "Could not load payment history.",
+    "emptyHistory": "There are no payments for this space yet.",
+    "invoices": "My invoices",
+    "loadingInvoices": "Loading invoices…",
+    "invoicesError": "Could not load your invoices.",
+    "emptyInvoices": "You do not have any invoices yet.",
+    "download": "Download PDF",
+    "downloadError": "Could not download this invoice.",
+    "status": {
+      "PENDING": "Pending",
+      "COMPLETED": "Completed",
+      "FAILED": "Declined"
+    }
   },
 
   "spaces": {
