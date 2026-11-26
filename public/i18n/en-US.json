@@ -54,9 +54,27 @@
   },
 
   "implementer": {
-    "pendingTitle": "Implementer dashboard",
-    "pendingDescription": "You have signed in successfully. The implementer dashboard is under development.",
-    "signedInAs": "Signed in as:"
+    "title": "Implementer dashboard",
+    "clientsAndInstallations": "Clients and installations",
+    "assignmentsUnavailable": "Client and installation assignments are currently unavailable.",
+    "loading": "Loading installations…",
+    "loadError": "Some installations could not be loaded.",
+    "client": "Client {{id}}",
+    "noInstallations": "You have no assigned installations.",
+    "requests": "Service requests",
+    "requestsUnavailable": "Receiving and managing service requests is currently unavailable.",
+    "backToInstallations": "Back to installations",
+    "deviceName": "Device name",
+    "deviceId": "Device ID agreed with the edge service (optional)",
+    "registerDevice": "Register device",
+    "deviceNameRequired": "Enter a device name.",
+    "deviceRegistered": "Device registered.",
+    "deviceDuplicate": "A device with this ID already exists.",
+    "deviceRegisterError": "Device registration could not be verified. Check the list before trying again.",
+    "deviceAttention": "Needs attention",
+    "activateDevice": "Activate",
+    "deactivateDevice": "Deactivate",
+    "deviceStatusError": "The device status could not be verified."
   },
 
   "payments": {

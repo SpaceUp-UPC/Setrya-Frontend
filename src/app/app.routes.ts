@@ -21,10 +21,24 @@ export const routes: Routes = [
       authGuard,
       roleGuard(UserRole.IMPLEMENTER)
     ],
-    loadComponent: () =>
-      import(
-        './contexts/identity-access/presentation/pages/implementer-pending-page/implementer-pending-page'
-      ).then(m => m.ImplementerPendingPage)
+    canActivateChild: [authGuard, roleGuard(UserRole.IMPLEMENTER)],
+    loadComponent: () => import('./core/layout/app-shell/app-shell').then(m => m.AppShell),
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        loadComponent: () => import(
+          './contexts/space-management/presentation/pages/implementer-page/implementer-page'
+        ).then(m => m.ImplementerPage)
+      },
+      {
+        path: 'spaces/:spaceId',
+        data: { implementer: true },
+        loadComponent: () => import(
+          './contexts/iot-monitoring/presentation/pages/space-monitoring-page/space-monitoring-page'
+        ).then(m => m.SpaceMonitoringPage)
+      }
+    ]
   },
 
   // Segmento 1: Propietarios
@@ -38,6 +52,7 @@ export const routes: Routes = [
       authGuard,
       roleGuard(UserRole.HOME_OWNER)
     ],
+    canActivateChild: [authGuard, roleGuard(UserRole.HOME_OWNER)],
 
     children: [
       {

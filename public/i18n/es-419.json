@@ -54,9 +54,27 @@
   },
 
   "implementer": {
-    "pendingTitle": "Panel del implementador",
-    "pendingDescription": "Has iniciado sesión correctamente. El panel de implementadores se encuentra en desarrollo.",
-    "signedInAs": "Sesión iniciada como:"
+    "title": "Panel del implementador",
+    "clientsAndInstallations": "Clientes e instalaciones",
+    "assignmentsUnavailable": "Las asignaciones de clientes e instalaciones aún no están disponibles.",
+    "loading": "Cargando instalaciones…",
+    "loadError": "No se pudieron cargar todas las instalaciones.",
+    "client": "Cliente {{id}}",
+    "noInstallations": "No tienes instalaciones asignadas.",
+    "requests": "Solicitudes de servicio",
+    "requestsUnavailable": "La recepción y gestión de solicitudes aún no está disponible.",
+    "backToInstallations": "Volver a instalaciones",
+    "deviceName": "Nombre del dispositivo",
+    "deviceId": "ID acordado con el edge (opcional)",
+    "registerDevice": "Registrar dispositivo",
+    "deviceNameRequired": "Ingresa un nombre para el dispositivo.",
+    "deviceRegistered": "Dispositivo registrado.",
+    "deviceDuplicate": "Ya existe un dispositivo con ese identificador.",
+    "deviceRegisterError": "No se pudo verificar el registro. Revisa la lista antes de volver a intentarlo.",
+    "deviceAttention": "Requiere revisión",
+    "activateDevice": "Activar",
+    "deactivateDevice": "Desactivar",
+    "deviceStatusError": "No se pudo verificar el estado del dispositivo."
   },
 
   "payments": {

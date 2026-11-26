@@ -54,4 +54,12 @@ export class SpaceApiService {
     );
   }
 
+  getSpace(id: string): Observable<Space> {
+    if (!this.baseUrl) {
+      return throwError(() => new Error('SPACE_API_NOT_CONFIGURED'));
+    }
+
+    return this.http.get<Space>(`${this.baseUrl}/spaces/${encodeURIComponent(id)}`);
+  }
+
 }

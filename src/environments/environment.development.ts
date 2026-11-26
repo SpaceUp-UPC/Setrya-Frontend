@@ -10,5 +10,7 @@ export const environment = {
 
   paymentApiUrl: '/payment-api/v1',
 
-  reportApiUrl: '/report-api/v1'
+  reportApiUrl: '/report-api/v1',
+
+  implementerDemoAssignments: {} as Readonly<Record<string, readonly string[]>>
 };

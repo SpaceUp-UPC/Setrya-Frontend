@@ -179,3 +179,23 @@
 .space-actions a {
   text-decoration: none;
 }
+.device-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .75rem;
+  margin-bottom: 1rem;
+}
+
+.device-form label {
+  display: grid;
+  gap: .375rem;
+}
+
+.device-attention {
+  border-color: var(--color-warning-text);
+}
+
+.device-actions {
+  margin-top: .75rem;
+}

@@ -21,7 +21,8 @@ import {
   IotAlertStatus,
   IotDevice,
   IotMonitoringSummary,
-  IotReading
+  IotReading,
+  RegisterIotDevice
 } from '../../domain/models/iot-api.models';
 
 @Injectable({
@@ -67,6 +68,29 @@ export class IotMonitoringApiService {
       {
         headers: this.getHeaders()
       }
+    );
+  }
+
+  registerDevice(request: RegisterIotDevice): Observable<IotDevice> {
+    if (!this.baseUrl) {
+      return throwError(() => new Error('IOT_API_NOT_CONFIGURED'));
+    }
+
+    return this.http.post<IotDevice>(`${this.baseUrl}/devices`, request, {
+      headers: this.getHeaders()
+    });
+  }
+
+  setDeviceActive(id: string, active: boolean): Observable<IotDevice> {
+    if (!this.baseUrl) {
+      return throwError(() => new Error('IOT_API_NOT_CONFIGURED'));
+    }
+
+    const action = active ? 'activate' : 'deactivate';
+    return this.http.patch<IotDevice>(
+      `${this.baseUrl}/devices/${encodeURIComponent(id)}/${action}`,
+      {},
+      { headers: this.getHeaders() }
     );
   }
 

@@ -13,7 +13,8 @@
 
 .sidebar {
   width: var(--sidebar-width);
-  min-height: 100vh;
+  height: 100vh;
+  overflow-y: auto;
 
   position: fixed;
   top: 0;
@@ -275,7 +276,7 @@
 
   .sidebar {
     width: 100%;
-    min-height: auto;
+    height: auto;
 
     position: static;
 
@@ -298,10 +299,6 @@
 
   .sidebar-footer {
     margin-top: 1rem;
-  }
-
-  .user-section {
-    display: none;
   }
 
   .content {

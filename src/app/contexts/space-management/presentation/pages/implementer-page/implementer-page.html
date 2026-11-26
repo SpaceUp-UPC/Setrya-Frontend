@@ -1,0 +1,47 @@
+<header>
+  <h1>{{ 'implementer.title' | translate }}</h1>
+  @if (user(); as user) {
+    <p>{{ user.email }}</p>
+  }
+</header>
+
+<section class="ds-card" [attr.aria-busy]="loading()">
+  <h2>{{ 'implementer.clientsAndInstallations' | translate }}</h2>
+  @if (!configured()) {
+    <p>{{ 'implementer.assignmentsUnavailable' | translate }}</p>
+  } @else if (loading()) {
+    <p role="status">{{ 'implementer.loading' | translate }}</p>
+  } @else {
+    @if (loadError()) {
+      <p role="alert">{{ 'implementer.loadError' | translate }}</p>
+      <button type="button" class="ds-button ds-button--secondary" (click)="load()">
+        {{ 'common.retry' | translate }}
+      </button>
+    }
+    @for (client of clients(); track client.ownerId) {
+      <h3>{{ 'implementer.client' | translate: { id: client.ownerId } }}</h3>
+      <ul class="entries">
+        @for (space of client.spaces; track space.id) {
+          <li>
+            <div>
+              <strong>{{ space.name }}</strong>
+              <p>{{ space.location.district }}, {{ space.location.city }}</p>
+            </div>
+            <a class="ds-button ds-button--secondary" [routerLink]="['/implementer/spaces', space.id]">
+              {{ 'spaces.viewMonitoring' | translate }}
+            </a>
+          </li>
+        }
+      </ul>
+    } @empty {
+      @if (!loadError()) {
+        <p>{{ 'implementer.noInstallations' | translate }}</p>
+      }
+    }
+  }
+</section>
+
+<section class="ds-card">
+  <h2>{{ 'implementer.requests' | translate }}</h2>
+  <p>{{ 'implementer.requestsUnavailable' | translate }}</p>
+</section>
