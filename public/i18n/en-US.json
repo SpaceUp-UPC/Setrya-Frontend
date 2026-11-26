@@ -12,6 +12,7 @@
   },
 
   "navigation": {
+    "reports": "Reports",
     "payments": "Payments and invoices",
     "dashboard": "Dashboard",
     "spaces": "My spaces",
@@ -86,6 +87,45 @@
       "PENDING": "Pending",
       "COMPLETED": "Completed",
       "FAILED": "Declined"
+    }
+  },
+
+  "reports": {
+    "title": "Reports",
+    "subtitle": "View and download reports by space and period.",
+    "createTitle": "Request a report",
+    "space": "Space",
+    "selectSpace": "Select a space",
+    "type": "Report type",
+    "format": "Format",
+    "from": "Period start",
+    "to": "Period end",
+    "request": "Request report",
+    "invalidPeriod": "Enter both dates. The end must be on or after the start.",
+    "created": "Request saved. You can generate the file from My reports.",
+    "createError": "The request could not be verified. Check My reports before trying again.",
+    "myReports": "My reports",
+    "loading": "Loading reports…",
+    "listError": "Could not load the reports.",
+    "empty": "You have no reports on this page.",
+    "generate": "Generate file",
+    "regenerate": "Retry generation",
+    "generated": "The file is ready to download.",
+    "generateError": "The service could not generate the report. You can try again.",
+    "download": "Download file",
+    "downloadError": "Could not download the report.",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{page}}",
+    "types": {
+      "INSTALLATION": "Installation",
+      "MAINTENANCE": "Maintenance",
+      "HOME_HISTORY": "Home history"
+    },
+    "status": {
+      "PENDING": "Pending",
+      "READY": "Ready",
+      "FAILED": "Failed"
     }
   },
 

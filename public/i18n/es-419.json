@@ -12,6 +12,7 @@
   },
 
   "navigation": {
+    "reports": "Reportes",
     "payments": "Pagos y facturas",
     "dashboard": "Panel principal",
     "spaces": "Mis espacios",
@@ -86,6 +87,45 @@
       "PENDING": "Pendiente",
       "COMPLETED": "Completado",
       "FAILED": "Rechazado"
+    }
+  },
+
+  "reports": {
+    "title": "Reportes",
+    "subtitle": "Consulta y descarga reportes por espacio y período.",
+    "createTitle": "Solicitar un reporte",
+    "space": "Espacio",
+    "selectSpace": "Selecciona un espacio",
+    "type": "Tipo de reporte",
+    "format": "Formato",
+    "from": "Inicio del período",
+    "to": "Fin del período",
+    "request": "Solicitar reporte",
+    "invalidPeriod": "Completa ambas fechas. El fin debe ser igual o posterior al inicio.",
+    "created": "Solicitud registrada. Puedes generar el archivo desde Mis reportes.",
+    "createError": "No se pudo verificar la solicitud. Revisa Mis reportes antes de volver a intentarlo.",
+    "myReports": "Mis reportes",
+    "loading": "Cargando reportes…",
+    "listError": "No se pudieron cargar los reportes.",
+    "empty": "No hay reportes tuyos en esta página.",
+    "generate": "Generar archivo",
+    "regenerate": "Reintentar generación",
+    "generated": "El archivo está listo para descargar.",
+    "generateError": "El servicio no pudo generar el reporte. Puedes volver a intentarlo.",
+    "download": "Descargar archivo",
+    "downloadError": "No se pudo descargar el reporte.",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "page": "Página {{page}}",
+    "types": {
+      "INSTALLATION": "Instalación",
+      "MAINTENANCE": "Mantenimiento",
+      "HOME_HISTORY": "Historial del hogar"
+    },
+    "status": {
+      "PENDING": "Pendiente",
+      "READY": "Listo",
+      "FAILED": "Fallido"
     }
   },
 

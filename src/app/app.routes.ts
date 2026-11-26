@@ -107,6 +107,14 @@ export const routes: Routes = [
       },
 
       {
+        path: 'reports',
+        loadComponent: () =>
+          import(
+            './contexts/report-management/presentation/pages/reports-page/reports-page'
+          ).then(m => m.ReportsPage)
+      },
+
+      {
         path: '',
         pathMatch: 'full',
         redirectTo: 'dashboard'

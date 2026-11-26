@@ -8,5 +8,7 @@ export const environment = {
 
   iotMonitoringApiUrl: 'http://localhost:8082/api/v1',
 
-  paymentApiUrl: '/payment-api/v1'
+  paymentApiUrl: '/payment-api/v1',
+
+  reportApiUrl: '/report-api/v1'
 };

@@ -8,5 +8,7 @@ export const environment = {
 
   iotMonitoringApiUrl: '',
 
-  paymentApiUrl: ''
+  paymentApiUrl: '',
+
+  reportApiUrl: ''
 };
