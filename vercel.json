@@ -4,6 +4,26 @@
   "outputDirectory": "dist/setrya-web-app/browser",
   "rewrites": [
     {
+      "source": "/iam-api/api/v1/:path*",
+      "destination": "https://iot-iam-microservice.onrender.com/api/v1/:path*"
+    },
+    {
+      "source": "/space-api/v1/:path*",
+      "destination": "https://setrya-spacemanagement-service.onrender.com/api/v1/:path*"
+    },
+    {
+      "source": "/iot-api/v1/:path*",
+      "destination": "https://setrya-iotmonitoring-service.onrender.com/api/v1/:path*"
+    },
+    {
+      "source": "/payment-api/v1/:path*",
+      "destination": "https://sentrya-payment-microservice.onrender.com/api/v1/:path*"
+    },
+    {
+      "source": "/report-api/v1/:path*",
+      "destination": "https://setrya-reportmanagement-service.onrender.com/api/v1/:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

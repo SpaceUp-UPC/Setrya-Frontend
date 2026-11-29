@@ -1,10 +1,17 @@
 import { inject, Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
-import { map, Observable, throwError } from 'rxjs';
+import { defer, map, Observable, switchMap, throwError } from 'rxjs';
 
 import { environment } from
   '../../../../../environments/environment';
+import { AuthSessionService } from '../../../identity-access/application/services/auth-session.service';
+import {
+  ClientInstallations,
+  CreateInstallationRequest,
+  InstallationDecision,
+  InstallationRequest
+} from '../../domain/models/installation';
 
 import {
   Space,
@@ -17,6 +24,7 @@ import {
 export class SpaceApiService {
 
   private readonly http = inject(HttpClient);
+  private readonly session = inject(AuthSessionService);
 
   private readonly baseUrl =
     environment.spaceManagementApiUrl.replace(/\/+$/, '');
@@ -31,7 +39,8 @@ export class SpaceApiService {
 
     return this.http
       .get<Space[] | null>(
-        `${this.baseUrl}/owners/${encodeURIComponent(ownerId)}/spaces`
+        `${this.baseUrl}/owners/${encodeURIComponent(ownerId)}/spaces`,
+        { headers: this.headers() }
       )
       .pipe(
         map(spaces => spaces ?? [])
@@ -50,8 +59,68 @@ export class SpaceApiService {
 
     return this.http.post<Space>(
       `${this.baseUrl}/spaces`,
-      request
+      request,
+      { headers: this.headers() }
     );
   }
 
+  getSpace(id: string): Observable<Space> {
+    if (!this.baseUrl) {
+      return throwError(() => new Error('SPACE_API_NOT_CONFIGURED'));
+    }
+
+    return this.http.get<Space>(`${this.baseUrl}/spaces/${encodeURIComponent(id)}`, {
+      headers: this.headers()
+    });
+  }
+
+  getAssignedSpace(id: string): Observable<Space> {
+    return this.listInstallations().pipe(switchMap(clients => {
+      const assigned = clients.some(client => client.installations.some(item => item.spaceId === id));
+      if (!assigned) return throwError(() => new Error('SPACE_NOT_ASSIGNED'));
+      return this.getSpace(id);
+    }));
+  }
+
+  listInstallations(): Observable<ClientInstallations[]> {
+    return this.list<ClientInstallations>('/implementers/me/installations');
+  }
+
+  listOwnerRequests(): Observable<InstallationRequest[]> {
+    return this.list<InstallationRequest>('/owners/me/installation-requests');
+  }
+
+  listImplementerRequests(): Observable<InstallationRequest[]> {
+    return this.list<InstallationRequest>('/implementers/me/installation-requests');
+  }
+
+  createInstallationRequest(request: CreateInstallationRequest): Observable<InstallationRequest> {
+    return defer(() => this.http.post<InstallationRequest>(this.url('/installation-requests'), request, {
+      headers: this.headers()
+    }));
+  }
+
+  decideInstallationRequest(id: string, decision: InstallationDecision): Observable<InstallationRequest> {
+    return defer(() => this.http.patch<InstallationRequest>(
+      this.url(`/installation-requests/${encodeURIComponent(id)}/decision`),
+      { decision },
+      { headers: this.headers() }
+    ));
+  }
+
+  private list<T>(path: string): Observable<T[]> {
+    return defer(() => this.http.get<T[] | null>(this.url(path), {
+      headers: this.headers()
+    })).pipe(map(items => items ?? []));
+  }
+
+  private url(path: string): string {
+    if (!this.baseUrl) throw new Error('SPACE_API_NOT_CONFIGURED');
+    return this.baseUrl + path;
+  }
+
+  private headers(): HttpHeaders {
+    const token = this.session.accessToken();
+    return token ? new HttpHeaders({ Authorization: `Bearer ${token}` }) : new HttpHeaders();
+  }
 }

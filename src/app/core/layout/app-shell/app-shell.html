@@ -37,6 +37,17 @@
           | translate
       ">
 
+      @if (isImplementer()) {
+        <a
+          routerLink="/implementer"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          class="nav-link">
+          <span class="ds-dot" aria-hidden="true"></span>
+          <span>{{ 'implementer.clientsAndInstallations' | translate }}</span>
+        </a>
+      } @else {
+
       <a
         routerLink="/dashboard"
         routerLinkActive="active"
@@ -137,6 +148,35 @@
         </span>
 
       </a>
+
+      <a
+        routerLink="/payments"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        class="nav-link">
+        <span class="ds-dot" aria-hidden="true"></span>
+        <span>{{ 'navigation.payments' | translate }}</span>
+      </a>
+
+      <a
+        routerLink="/installation-requests"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        class="nav-link">
+        <span class="ds-dot" aria-hidden="true"></span>
+        <span>{{ 'navigation.installationRequests' | translate }}</span>
+      </a>
+
+      <a
+        routerLink="/reports"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        class="nav-link">
+        <span class="ds-dot" aria-hidden="true"></span>
+        <span>{{ 'navigation.reports' | translate }}</span>
+      </a>
+
+      }
 
     </nav>
 

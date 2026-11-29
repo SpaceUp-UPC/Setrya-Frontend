@@ -18,15 +18,15 @@
     <div class="header-actions">
 
       <a
-        routerLink="/spaces"
+        [routerLink]="isImplementer ? '/implementer' : '/spaces'"
         class="ds-button ds-button--secondary">
-        {{ 'monitoringReal.back' | translate }}
+        {{ (isImplementer ? 'implementer.backToInstallations' : 'monitoringReal.back') | translate }}
       </a>
 
       <button
         type="button"
         class="ds-button ds-button--primary"
-        [disabled]="loading()"
+        [disabled]="loading() || savingDevice()"
         (click)="loadMonitoring()">
         {{ 'monitoringReal.refresh' | translate }}
       </button>
@@ -108,6 +108,25 @@
 
       <h2>{{ 'monitoringReal.devices' | translate }}</h2>
 
+      @if (isImplementer) {
+        <form class="device-form" [formGroup]="deviceForm" (ngSubmit)="registerDevice()">
+          <label>
+            {{ 'implementer.deviceName' | translate }}
+            <input class="ds-input" formControlName="name" required [readOnly]="savingDevice()">
+          </label>
+          <label>
+            {{ 'implementer.deviceId' | translate }}
+            <input class="ds-input" formControlName="id" [readOnly]="savingDevice()">
+          </label>
+          <button type="submit" class="ds-button ds-button--primary" [disabled]="savingDevice()">
+            {{ 'implementer.registerDevice' | translate }}
+          </button>
+        </form>
+        @if (deviceMessage()) {
+          <p role="status">{{ deviceMessage() | translate }}</p>
+        }
+      }
+
       @if (data.devices.length === 0) {
 
         <p>{{ 'monitoringReal.noDevices' | translate }}</p>
@@ -118,11 +137,16 @@
 
           @for (device of data.devices; track device.id) {
 
-            <article class="device-item">
+            <article class="device-item"
+              [class.device-attention]="isImplementer && devicesWithAlerts().has(device.id)">
 
               <h3>{{ device.name }}</h3>
 
               <p class="technical-id">{{ device.id }}</p>
+
+              @if (isImplementer && devicesWithAlerts().has(device.id)) {
+                <span class="ds-status ds-status--warning">{{ 'implementer.deviceAttention' | translate }}</span>
+              }
 
               <span
                 class="ds-status"
@@ -137,6 +161,15 @@
                 }}
 
               </span>
+
+              @if (isImplementer) {
+                <div class="device-actions">
+                  <button type="button" class="ds-button ds-button--secondary" [disabled]="savingDevice()"
+                    (click)="changeDeviceStatus(device)">
+                    {{ (device.active ? 'implementer.deactivateDevice' : 'implementer.activateDevice') | translate }}
+                  </button>
+                </div>
+              }
 
             </article>
 
@@ -174,7 +207,7 @@
             <tbody>
 
               @for (
-                reading of data.readings.slice(0, 10);
+                reading of data.readings.slice(0, isImplementer ? 50 : 10);
                 track reading.id
               ) {
 
@@ -238,7 +271,7 @@
         <div class="alerts-list">
 
           @for (
-            alert of data.alerts.slice(0, 10);
+            alert of data.alerts.slice(0, isImplementer ? 50 : 10);
             track alert.id
           ) {
 

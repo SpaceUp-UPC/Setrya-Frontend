@@ -50,6 +50,12 @@ export interface IotDevice {
   createdAt: string;
 }
 
+export interface RegisterIotDevice {
+  id?: string;
+  spaceId: string;
+  name: string;
+}
+
 export interface IotReading {
   id: string;
   deviceId: string;

@@ -1,0 +1,85 @@
+<header>
+  <h1>{{ 'installationRequests.title' | translate }}</h1>
+</header>
+
+<section class="ds-card" [attr.aria-busy]="loading() || saving()">
+  <h2>{{ 'installationRequests.new' | translate }}</h2>
+  @if (loading()) {
+    <p role="status">{{ 'installationRequests.loading' | translate }}</p>
+  } @else if (formDataError()) {
+    <p role="alert">{{ 'installationRequests.formDataError' | translate }}</p>
+  } @else if (!activeSpaces().length) {
+    <p>{{ 'installationRequests.noActiveSpaces' | translate }}</p>
+    <a routerLink="/spaces">{{ 'navigation.spaces' | translate }}</a>
+  } @else if (!accounts().length) {
+    <p>{{ 'installationRequests.noImplementers' | translate }}</p>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="create()">
+      <div class="form-grid">
+        <label class="field">
+          {{ 'installationRequests.space' | translate }}
+          <select class="ds-input" formControlName="spaceId" required>
+            <option value="">{{ 'installationRequests.selectSpace' | translate }}</option>
+            @for (space of activeSpaces(); track space.id) {
+              <option [value]="space.id">{{ space.name }}</option>
+            }
+          </select>
+        </label>
+        <label class="field">
+          {{ 'installationRequests.implementer' | translate }}
+          <select class="ds-input" formControlName="implementerId" required>
+            <option [ngValue]="null">{{ 'installationRequests.selectImplementer' | translate }}</option>
+            @for (account of accounts(); track account.id) {
+              <option [ngValue]="account.id">{{ account.username }}</option>
+            }
+          </select>
+        </label>
+        <label class="field">
+          {{ 'installationRequests.details' | translate }}
+          <textarea class="ds-input" formControlName="details" rows="2" [readOnly]="saving()"></textarea>
+        </label>
+        <button type="submit" class="ds-button ds-button--primary" [disabled]="saving()">
+          {{ 'installationRequests.send' | translate }}
+        </button>
+      </div>
+    </form>
+  }
+  @if (message()) {
+    <p role="status">{{ message() | translate }}</p>
+  }
+</section>
+
+<section class="ds-card" [attr.aria-busy]="loading()">
+  <div class="actions">
+    <h2>{{ 'installationRequests.sent' | translate }}</h2>
+    <button type="button" class="ds-button ds-button--secondary" [disabled]="loading() || saving()" (click)="load()">
+      {{ 'monitoringReal.refresh' | translate }}
+    </button>
+  </div>
+  @if (loading()) {
+    <p role="status">{{ 'installationRequests.loading' | translate }}</p>
+  } @else if (requestsError()) {
+    <p role="alert">{{ 'installationRequests.loadError' | translate }}</p>
+  } @else {
+    <ul class="entries">
+      @for (request of requests(); track request.id) {
+        <li>
+          <div>
+            <strong>{{ spaceNames().get(request.spaceId) || ('installationRequests.spaceId' | translate: { id: request.spaceId }) }}</strong>
+            <p>{{ implementerNames().get(request.implementerId) || ('installationRequests.implementerId' | translate: { id: request.implementerId }) }} · {{ request.createdAt | date:'short' }}</p>
+            @if (request.details) {
+              <p>{{ request.details }}</p>
+            }
+          </div>
+          <span class="ds-status" [class.ds-status--warning]="request.status === 'pending'"
+            [class.ds-status--success]="request.status === 'accepted'"
+            [class.ds-status--critical]="request.status === 'rejected'">
+            {{ ('installationRequests.status.' + request.status) | translate }}
+          </span>
+        </li>
+      } @empty {
+        <li>{{ 'installationRequests.emptySent' | translate }}</li>
+      }
+    </ul>
+  }
+</section>

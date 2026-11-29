@@ -1,0 +1,117 @@
+<header>
+  <h1>{{ 'reports.title' | translate }}</h1>
+  <p>{{ 'reports.subtitle' | translate }}</p>
+</header>
+
+<section class="ds-card" [attr.aria-busy]="loadingSpaces() || working()">
+  <h2>{{ 'reports.createTitle' | translate }}</h2>
+  @if (loadingSpaces()) {
+    <p role="status">{{ 'spaces.loading' | translate }}</p>
+  } @else if (spacesError()) {
+    <p role="alert">{{ 'spaces.loadError' | translate }}</p>
+    <button type="button" class="ds-button ds-button--secondary" (click)="loadSpaces()">
+      {{ 'common.retry' | translate }}
+    </button>
+  } @else if (!spaces().length) {
+    <p>{{ 'spaces.empty' | translate }}</p>
+    <a routerLink="/spaces">{{ 'navigation.spaces' | translate }}</a>
+  } @else {
+    <label class="field">
+      {{ 'reports.space' | translate }}
+      <select class="ds-input" #space [value]="spaceId()" (change)="selectSpace(space.value)"
+        [disabled]="loadingReports() || working()">
+        <option value="">{{ 'reports.selectSpace' | translate }}</option>
+        @for (item of spaces(); track item.id) {
+          <option [value]="item.id">{{ item.name }}</option>
+        }
+      </select>
+    </label>
+
+    @if (spaceId()) {
+      <form [formGroup]="form" (ngSubmit)="create()">
+        <div class="form-grid">
+          <label class="field">
+            {{ 'reports.type' | translate }}
+            <select class="ds-input" formControlName="type">
+              @for (type of types; track type) {
+                <option [value]="type">{{ ('reports.types.' + type) | translate }}</option>
+              }
+            </select>
+          </label>
+          <label class="field">
+            {{ 'reports.format' | translate }}
+            <select class="ds-input" formControlName="format">
+              @for (format of formats; track format) {
+                <option [value]="format">{{ format }}</option>
+              }
+            </select>
+          </label>
+          <label class="field">
+            {{ 'reports.from' | translate }}
+            <input type="datetime-local" class="ds-input" required formControlName="periodStart">
+          </label>
+          <label class="field">
+            {{ 'reports.to' | translate }}
+            <input type="datetime-local" class="ds-input" required formControlName="periodEnd">
+          </label>
+          <button class="ds-button ds-button--primary" type="submit" [disabled]="working() || loadingReports()">
+            {{ 'reports.request' | translate }}
+          </button>
+        </div>
+      </form>
+    }
+    @if (message()) {
+      <p role="status">{{ message() | translate }}</p>
+    }
+  }
+</section>
+
+@if (spaceId()) {
+  <section class="ds-card" [attr.aria-busy]="loadingReports() || working()">
+    <h2>{{ 'reports.myReports' | translate }}</h2>
+    @if (loadingReports()) {
+      <p role="status">{{ 'reports.loading' | translate }}</p>
+    } @else if (listError()) {
+      <p role="alert">{{ 'reports.listError' | translate }}</p>
+      <button type="button" class="ds-button ds-button--secondary" (click)="loadReports()">
+        {{ 'common.retry' | translate }}
+      </button>
+    } @else {
+      <ul class="entries">
+        @for (report of reports(); track report.id) {
+          <li>
+            <div>
+              <strong>{{ ('reports.types.' + report.type) | translate }} · {{ report.format }}</strong>
+              <p>{{ report.periodStart | date: 'short' }} – {{ report.periodEnd | date: 'short' }}</p>
+            </div>
+            <div class="actions">
+              <span class="ds-status" [class.ds-status--warning]="report.status === 'PENDING'"
+                [class.ds-status--success]="report.status === 'READY'"
+                [class.ds-status--critical]="report.status === 'FAILED'">
+                {{ ('reports.status.' + report.status) | translate }}
+              </span>
+              @if (report.status === 'READY') {
+                <button type="button" class="ds-button ds-button--secondary" [disabled]="working()"
+                  (click)="download(report)">{{ 'reports.download' | translate }}</button>
+              } @else {
+                <button type="button" class="ds-button ds-button--primary" [disabled]="working()"
+                  (click)="generate(report)">{{ (report.status === 'FAILED' ? 'reports.regenerate' : 'reports.generate') | translate }}</button>
+              }
+            </div>
+          </li>
+        } @empty {
+          <li>{{ 'reports.empty' | translate }}</li>
+        }
+      </ul>
+      @if (page() > 1 || hasNextPage()) {
+        <div class="actions">
+          <button type="button" class="ds-button ds-button--secondary" [disabled]="working() || page() === 1"
+            (click)="loadReports(page() - 1)">{{ 'reports.previous' | translate }}</button>
+          {{ 'reports.page' | translate: { page: page() } }}
+          <button type="button" class="ds-button ds-button--secondary" [disabled]="working() || !hasNextPage()"
+            (click)="loadReports(page() + 1)">{{ 'reports.next' | translate }}</button>
+        </div>
+      }
+    }
+  </section>
+}

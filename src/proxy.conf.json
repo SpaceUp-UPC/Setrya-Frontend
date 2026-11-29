@@ -1,12 +1,17 @@
 {
-  "/api/v1/owners/**": {
+  "/api/v1/**": {
     "target": "http://127.0.0.1:8081",
     "secure": false,
     "changeOrigin": true
   },
-  "/api/v1/spaces/**": {
-    "target": "http://127.0.0.1:8081",
-    "secure": false,
-    "changeOrigin": true
+  "/payment-api/**": {
+    "target": "http://127.0.0.1:8083",
+    "changeOrigin": true,
+    "pathRewrite": { "^/payment-api": "/api" }
+  },
+  "/report-api/**": {
+    "target": "http://127.0.0.1:3000",
+    "changeOrigin": true,
+    "pathRewrite": { "^/report-api": "/api" }
   }
 }

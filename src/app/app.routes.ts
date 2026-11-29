@@ -21,10 +21,24 @@ export const routes: Routes = [
       authGuard,
       roleGuard(UserRole.IMPLEMENTER)
     ],
-    loadComponent: () =>
-      import(
-        './contexts/identity-access/presentation/pages/implementer-pending-page/implementer-pending-page'
-      ).then(m => m.ImplementerPendingPage)
+    canActivateChild: [authGuard, roleGuard(UserRole.IMPLEMENTER)],
+    loadComponent: () => import('./core/layout/app-shell/app-shell').then(m => m.AppShell),
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        loadComponent: () => import(
+          './contexts/space-management/presentation/pages/implementer-page/implementer-page'
+        ).then(m => m.ImplementerPage)
+      },
+      {
+        path: 'spaces/:spaceId',
+        data: { implementer: true },
+        loadComponent: () => import(
+          './contexts/iot-monitoring/presentation/pages/space-monitoring-page/space-monitoring-page'
+        ).then(m => m.SpaceMonitoringPage)
+      }
+    ]
   },
 
   // Segmento 1: Propietarios
@@ -38,6 +52,7 @@ export const routes: Routes = [
       authGuard,
       roleGuard(UserRole.HOME_OWNER)
     ],
+    canActivateChild: [authGuard, roleGuard(UserRole.HOME_OWNER)],
 
     children: [
       {
@@ -96,6 +111,29 @@ export const routes: Routes = [
           import(
             './contexts/iot-monitoring/presentation/pages/alerts-page/alerts-page'
           ).then(m => m.AlertsPage)
+      },
+
+      {
+        path: 'payments',
+        loadComponent: () =>
+          import(
+            './contexts/payment-management/presentation/pages/payments-page/payments-page'
+          ).then(m => m.PaymentsPage)
+      },
+
+      {
+        path: 'installation-requests',
+        loadComponent: () => import(
+          './contexts/space-management/presentation/pages/owner-requests-page/owner-requests-page'
+        ).then(m => m.OwnerRequestsPage)
+      },
+
+      {
+        path: 'reports',
+        loadComponent: () =>
+          import(
+            './contexts/report-management/presentation/pages/reports-page/reports-page'
+          ).then(m => m.ReportsPage)
       },
 
       {

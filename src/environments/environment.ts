@@ -2,9 +2,13 @@
 export const environment = {
   production: true,
 
-  iamApiUrl: '',
+  iamApiUrl: '/iam-api',
 
-  spaceManagementApiUrl: '',
+  spaceManagementApiUrl: '/space-api/v1',
 
-  iotMonitoringApiUrl: ''
+  iotMonitoringApiUrl: '/iot-api/v1',
+
+  paymentApiUrl: '/payment-api/v1',
+
+  reportApiUrl: '/report-api/v1'
 };

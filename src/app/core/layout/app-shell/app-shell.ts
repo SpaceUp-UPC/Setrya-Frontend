@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 
 import {
   Router,
@@ -13,6 +13,7 @@ import {
 } from '@ngx-translate/core';
 
 import { AuthSessionService } from '../../../contexts/identity-access/application/services/auth-session.service';
+import { UserRole } from '../../../contexts/identity-access/domain/enums/user-role';
 
 @Component({
   selector: 'app-shell',
@@ -31,6 +32,8 @@ export class AppShell {
 
   readonly session =
     inject(AuthSessionService);
+
+  readonly isImplementer = computed(() => this.session.currentUser()?.role === UserRole.IMPLEMENTER);
 
   readonly translate =
     inject(TranslateService);
