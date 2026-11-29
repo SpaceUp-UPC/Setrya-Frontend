@@ -5,43 +5,79 @@
   }
 </header>
 
+<section class="ds-card" [attr.aria-busy]="loading() || deciding()">
+  <div class="actions">
+    <h2>{{ 'implementer.requests' | translate }}</h2>
+    <button type="button" class="ds-button ds-button--secondary" [disabled]="loading() || deciding()" (click)="load()">
+      {{ 'monitoringReal.refresh' | translate }}
+    </button>
+  </div>
+  @if (message()) {
+    <p role="status">{{ message() | translate }}</p>
+  }
+  @if (loading()) {
+    <p role="status">{{ 'installationRequests.loading' | translate }}</p>
+  } @else if (requestsError()) {
+    <p role="alert">{{ 'installationRequests.loadError' | translate }}</p>
+  } @else {
+    <ul class="entries">
+      @for (request of requests(); track request.id) {
+        <li>
+          <div>
+            <strong>{{ spaceNames().get(request.spaceId) || ('installationRequests.spaceId' | translate: { id: request.spaceId }) }}</strong>
+            <p>{{ 'implementer.client' | translate: { id: request.clientId } }} · {{ request.createdAt | date:'short' }}</p>
+            @if (request.details) {
+              <p>{{ request.details }}</p>
+            }
+          </div>
+          <div class="actions">
+            <span class="ds-status" [class.ds-status--warning]="request.status === 'pending'"
+              [class.ds-status--success]="request.status === 'accepted'"
+              [class.ds-status--critical]="request.status === 'rejected'">
+              {{ ('installationRequests.status.' + request.status) | translate }}
+            </span>
+            @if (request.status === 'pending') {
+              <button type="button" class="ds-button ds-button--primary" [disabled]="deciding()"
+                (click)="decide(request, 'accept')">{{ 'installationRequests.accept' | translate }}</button>
+              <button type="button" class="ds-button ds-button--secondary" [disabled]="deciding()"
+                (click)="decide(request, 'reject')">{{ 'installationRequests.reject' | translate }}</button>
+            }
+          </div>
+        </li>
+      } @empty {
+        <li>{{ 'installationRequests.emptyReceived' | translate }}</li>
+      }
+    </ul>
+  }
+</section>
+
 <section class="ds-card" [attr.aria-busy]="loading()">
   <h2>{{ 'implementer.clientsAndInstallations' | translate }}</h2>
-  @if (!configured()) {
-    <p>{{ 'implementer.assignmentsUnavailable' | translate }}</p>
-  } @else if (loading()) {
+  @if (loading()) {
     <p role="status">{{ 'implementer.loading' | translate }}</p>
+  } @else if (installationsError()) {
+    <p role="alert">{{ 'implementer.loadError' | translate }}</p>
   } @else {
-    @if (loadError()) {
-      <p role="alert">{{ 'implementer.loadError' | translate }}</p>
-      <button type="button" class="ds-button ds-button--secondary" (click)="load()">
-        {{ 'common.retry' | translate }}
-      </button>
-    }
-    @for (client of clients(); track client.ownerId) {
-      <h3>{{ 'implementer.client' | translate: { id: client.ownerId } }}</h3>
+    @for (client of clients(); track client.clientId) {
+      <h3>{{ client.clientUsername || ('implementer.client' | translate: { id: client.clientId }) }}</h3>
       <ul class="entries">
-        @for (space of client.spaces; track space.id) {
+        @for (installation of client.installations; track installation.id) {
           <li>
             <div>
-              <strong>{{ space.name }}</strong>
-              <p>{{ space.location.district }}, {{ space.location.city }}</p>
+              <strong>{{ spaceNames().get(installation.spaceId) || ('installationRequests.spaceId' | translate: { id: installation.spaceId }) }}</strong>
+              <p>{{ installation.installedAt | date:'short' }}</p>
+              @if (installation.details) {
+                <p>{{ installation.details }}</p>
+              }
             </div>
-            <a class="ds-button ds-button--secondary" [routerLink]="['/implementer/spaces', space.id]">
+            <a class="ds-button ds-button--secondary" [routerLink]="['/implementer/spaces', installation.spaceId]">
               {{ 'spaces.viewMonitoring' | translate }}
             </a>
           </li>
         }
       </ul>
     } @empty {
-      @if (!loadError()) {
-        <p>{{ 'implementer.noInstallations' | translate }}</p>
-      }
+      <p>{{ 'implementer.noInstallations' | translate }}</p>
     }
   }
-</section>
-
-<section class="ds-card">
-  <h2>{{ 'implementer.requests' | translate }}</h2>
-  <p>{{ 'implementer.requestsUnavailable' | translate }}</p>
 </section>

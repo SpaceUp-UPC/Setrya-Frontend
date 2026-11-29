@@ -12,6 +12,7 @@
   },
 
   "navigation": {
+    "installationRequests": "Solicitudes de instalación",
     "reports": "Reportes",
     "payments": "Pagos y facturas",
     "dashboard": "Panel principal",
@@ -56,13 +57,11 @@
   "implementer": {
     "title": "Panel del implementador",
     "clientsAndInstallations": "Clientes e instalaciones",
-    "assignmentsUnavailable": "Las asignaciones de clientes e instalaciones aún no están disponibles.",
     "loading": "Cargando instalaciones…",
     "loadError": "No se pudieron cargar todas las instalaciones.",
     "client": "Cliente {{id}}",
     "noInstallations": "No tienes instalaciones asignadas.",
     "requests": "Solicitudes de servicio",
-    "requestsUnavailable": "La recepción y gestión de solicitudes aún no está disponible.",
     "backToInstallations": "Volver a instalaciones",
     "deviceName": "Nombre del dispositivo",
     "deviceId": "ID acordado con el edge (opcional)",
@@ -75,6 +74,42 @@
     "activateDevice": "Activar",
     "deactivateDevice": "Desactivar",
     "deviceStatusError": "No se pudo verificar el estado del dispositivo."
+  },
+
+  "installationRequests": {
+    "title": "Solicitudes de instalación",
+    "new": "Solicitar una instalación",
+    "space": "Espacio",
+    "selectSpace": "Selecciona un espacio",
+    "implementer": "Implementador",
+    "selectImplementer": "Selecciona un implementador",
+    "implementerId": "Implementador {{id}}",
+    "spaceId": "Espacio {{id}}",
+    "details": "Detalles (opcional)",
+    "send": "Enviar solicitud",
+    "sent": "Solicitudes enviadas",
+    "loading": "Cargando solicitudes…",
+    "formDataError": "No se pudieron cargar los espacios o los implementadores. Actualiza para volver a intentarlo.",
+    "noActiveSpaces": "Necesitas un espacio activo para solicitar una instalación.",
+    "noImplementers": "No hay cuentas de implementador disponibles.",
+    "invalid": "Selecciona un espacio activo y un implementador.",
+    "created": "Solicitud enviada.",
+    "createError": "No se pudo verificar el envío. Revisa tus solicitudes antes de intentarlo de nuevo.",
+    "spaceUnavailable": "El espacio ya no está activo. Actualiza la lista y selecciona otro.",
+    "loadError": "No se pudieron cargar las solicitudes.",
+    "emptySent": "Aún no has enviado solicitudes.",
+    "emptyReceived": "Aún no has recibido solicitudes.",
+    "accept": "Aceptar",
+    "reject": "Rechazar",
+    "accepted": "Solicitud aceptada. La instalación quedó registrada.",
+    "rejected": "Solicitud rechazada.",
+    "alreadyDecided": "Esta solicitud ya fue atendida. Se actualizó el listado.",
+    "decisionError": "No se pudo confirmar la decisión. Revisa el estado de la solicitud.",
+    "status": {
+      "pending": "Pendiente",
+      "accepted": "Aceptada",
+      "rejected": "Rechazada"
+    }
   },
 
   "payments": {

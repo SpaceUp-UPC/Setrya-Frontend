@@ -12,6 +12,7 @@
   },
 
   "navigation": {
+    "installationRequests": "Installation requests",
     "reports": "Reports",
     "payments": "Payments and invoices",
     "dashboard": "Dashboard",
@@ -56,13 +57,11 @@
   "implementer": {
     "title": "Implementer dashboard",
     "clientsAndInstallations": "Clients and installations",
-    "assignmentsUnavailable": "Client and installation assignments are currently unavailable.",
     "loading": "Loading installations…",
     "loadError": "Some installations could not be loaded.",
     "client": "Client {{id}}",
     "noInstallations": "You have no assigned installations.",
     "requests": "Service requests",
-    "requestsUnavailable": "Receiving and managing service requests is currently unavailable.",
     "backToInstallations": "Back to installations",
     "deviceName": "Device name",
     "deviceId": "Device ID agreed with the edge service (optional)",
@@ -75,6 +74,42 @@
     "activateDevice": "Activate",
     "deactivateDevice": "Deactivate",
     "deviceStatusError": "The device status could not be verified."
+  },
+
+  "installationRequests": {
+    "title": "Installation requests",
+    "new": "Request an installation",
+    "space": "Space",
+    "selectSpace": "Select a space",
+    "implementer": "Implementer",
+    "selectImplementer": "Select an implementer",
+    "implementerId": "Implementer {{id}}",
+    "spaceId": "Space {{id}}",
+    "details": "Details (optional)",
+    "send": "Send request",
+    "sent": "Sent requests",
+    "loading": "Loading requests…",
+    "formDataError": "Spaces or implementers could not be loaded. Refresh to try again.",
+    "noActiveSpaces": "You need an active space to request an installation.",
+    "noImplementers": "No implementer accounts are available.",
+    "invalid": "Select an active space and an implementer.",
+    "created": "Request sent.",
+    "createError": "Could not verify the submission. Check your requests before trying again.",
+    "spaceUnavailable": "The space is no longer active. Refresh the list and select another one.",
+    "loadError": "Could not load requests.",
+    "emptySent": "You have not sent any requests yet.",
+    "emptyReceived": "You have not received any requests yet.",
+    "accept": "Accept",
+    "reject": "Reject",
+    "accepted": "Request accepted. The installation was registered.",
+    "rejected": "Request rejected.",
+    "alreadyDecided": "This request has already been decided. The list has been refreshed.",
+    "decisionError": "Could not verify the decision. Check the request status.",
+    "status": {
+      "pending": "Pending",
+      "accepted": "Accepted",
+      "rejected": "Rejected"
+    }
   },
 
   "payments": {

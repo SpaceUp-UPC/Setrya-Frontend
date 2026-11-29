@@ -25,8 +25,6 @@ import { SpaceApiService } from
 
 import { Space } from
   '../../../../space-management/domain/models/space';
-import { ImplementerAssignmentsService } from
-  '../../../../space-management/infrastructure/services/implementer-assignments.service';
 
 import { IotMonitoringApiService } from
   '../../../infrastructure/services/iot-monitoring-api.service';
@@ -58,7 +56,6 @@ export class SpaceMonitoringPage implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly session = inject(AuthSessionService);
   private readonly spaceApi = inject(SpaceApiService);
-  private readonly assignments = inject(ImplementerAssignmentsService);
   private readonly iotApi = inject(IotMonitoringApiService);
   private readonly formBuilder = inject(FormBuilder);
   private monitoringRequest?: Subscription;
@@ -122,7 +119,7 @@ export class SpaceMonitoringPage implements OnInit {
     this.overview.set(null);
 
     const space$ = this.isImplementer
-      ? this.assignments.get(user.id, spaceId)
+      ? this.spaceApi.getAssignedSpace(spaceId)
       : this.spaceApi.listByOwner(String(user.id)).pipe(map(spaces => spaces.find(item => item.id === spaceId)));
 
     this.monitoringRequest = space$.pipe(

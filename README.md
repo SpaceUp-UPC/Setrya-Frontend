@@ -20,8 +20,8 @@ Payment Management publica el puerto `8082` en su Compose. Si IoT Monitoring ya 
 
 Report Management debe usar el mismo secreto JWT que IAM. Para obtener lecturas reales en los reportes de historial, configura `IOT_MONITORING_URL` en Report Management con la URL de IoT Monitoring accesible desde el servicio.
 
-### Panel de implementador
+### Probar una instalación
 
-En desarrollo, `implementerDemoAssignments` en `src/environments/environment.development.ts` acepta el ID de la cuenta IAM del implementador como clave y una lista de IDs de espacios de la maqueta como valor. Usa cuentas y espacios de prueba con las asignaciones acordadas por el equipo. El panel consulta los espacios y dispositivos en los servicios existentes. Este ajuste temporal solo está activo en desarrollo.
-
-Para completar solicitudes y asignaciones se necesita una API que devuelva las instalaciones del implementador autenticado y gestione las solicitudes de servicio. Los servicios de espacios e IoT deberán aplicar esas asignaciones al consultar o modificar datos.
+1. Ingresa como propietario, crea un espacio y envía una solicitud a un implementador desde **Solicitudes de instalación**.
+2. Ingresa como ese implementador y acepta la solicitud. Space Management registra la instalación asociada al cliente y al espacio.
+3. Abre el monitoreo de la instalación. Los dispositivos, lecturas y alertas se consultan en IoT Monitoring con el mismo `spaceId`.

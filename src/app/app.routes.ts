@@ -122,6 +122,13 @@ export const routes: Routes = [
       },
 
       {
+        path: 'installation-requests',
+        loadComponent: () => import(
+          './contexts/space-management/presentation/pages/owner-requests-page/owner-requests-page'
+        ).then(m => m.OwnerRequestsPage)
+      },
+
+      {
         path: 'reports',
         loadComponent: () =>
           import(
