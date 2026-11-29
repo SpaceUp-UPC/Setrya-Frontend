@@ -6,7 +6,6 @@ import {
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 
-import { provideClientHydration } from '@angular/platform-browser';
 import { provideHttpClient } from '@angular/common/http';
 
 import { AuthRepository } from
@@ -28,8 +27,6 @@ export const appConfig: ApplicationConfig = {
       provide: AuthRepository,
       useClass: HttpAuthRepository
     },
-
-    provideClientHydration(),
 
     provideTranslateService({
       loader: provideTranslateHttpLoader({
