@@ -2,15 +2,15 @@
 export const environment = {
   production: true,
 
-  iamApiUrl: '',
+  iamApiUrl: '/iam-api',
 
-  spaceManagementApiUrl: '',
+  spaceManagementApiUrl: '/space-api/v1',
 
-  iotMonitoringApiUrl: '',
+  iotMonitoringApiUrl: '/iot-api/v1',
 
-  paymentApiUrl: '',
+  paymentApiUrl: '/payment-api/v1',
 
-  reportApiUrl: '',
+  reportApiUrl: '/report-api/v1',
 
   implementerDemoAssignments: {} as Readonly<Record<string, readonly string[]>>
 };

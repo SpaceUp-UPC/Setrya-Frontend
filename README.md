@@ -1,5 +1,9 @@
 # Setrya-Frontend
 
+## Despliegue web
+
+Vercel enruta las llamadas del frontend a las cinco APIs en Render desde el mismo origen de la aplicación. Los destinos de producción están en `vercel.json`. El edge corre en la red de la maqueta y publica lecturas para IoT Monitoring, que es el servicio que consulta el frontend.
+
 ## Desarrollo local
 
 Ejecuta `npm ci` y `npm start`. La aplicación web abre en `http://localhost:4200`.
