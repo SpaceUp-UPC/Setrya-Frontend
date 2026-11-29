@@ -32,6 +32,23 @@
     "alertFilters": "Alert filters"
   },
 
+  "register": {
+    "title": "Create account",
+    "subtitle": "Sign up with the role you will use in Setrya.",
+    "name": "Name",
+    "passwordHint": "Use at least 8 characters.",
+    "role": "Account type",
+    "roles": {
+      "HOME_OWNER": "Home owner",
+      "IMPLEMENTER": "Implementer"
+    },
+    "saving": "Creating account…",
+    "back": "I already have an account",
+    "created": "Your account was created. You can now sign in.",
+    "invalidForm": "Enter your name, email and a password of at least 8 characters.",
+    "error": "Could not create the account. If you already used this email, try signing in."
+  },
+
   "login": {
     "title": "Sign in",
     "subtitle": "Enter your information to access your account.",
@@ -113,6 +130,9 @@
   },
 
   "payments": {
+    "recoverInvoice": "Recover invoice",
+    "invoiceRecovered": "The invoice is available in My invoices.",
+    "invoiceRecoveryError": "Invoice issuance could not be verified. Check My invoices before trying again.",
     "title": "Payments and invoices",
     "subtitle": "Start test payments for your spaces and download your invoices.",
     "projectPayments": "Payments by space",
@@ -180,6 +200,34 @@
       "READY": "Ready",
       "FAILED": "Failed"
     }
+  },
+
+  "spaceManagement": {
+    "edit": "Edit space",
+    "save": "Save changes",
+    "pause": "Pause",
+    "publish": "Publish",
+    "deactivate": "Deactivate space",
+    "confirmDeactivate": "Deactivate the space “{{name}}”?",
+    "updated": "Space updated.",
+    "updateError": "Could not save the change. Refresh to check the status.",
+    "details": "Devices and reviews",
+    "linkedDevices": "Devices linked to this space",
+    "selectDevice": "Select a device",
+    "deviceType": "Device type",
+    "link": "Link device",
+    "linked": "Device linked.",
+    "deactivateLink": "Deactivate link",
+    "linkDeactivated": "Link deactivated.",
+    "noLinks": "No devices are linked yet.",
+    "reviews": "Space reviews",
+    "rating": "Rating (1 to 5)",
+    "comment": "Comment (optional)",
+    "addReview": "Publish review",
+    "reviewSaved": "Review published.",
+    "noReviews": "There are no reviews yet.",
+    "sectionError": "Could not load this section. Refresh to try again.",
+    "devicesError": "Could not load the IoT Monitoring devices."
   },
 
   "spaces": {

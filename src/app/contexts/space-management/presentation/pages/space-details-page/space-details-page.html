@@ -1,0 +1,101 @@
+<header>
+  <h1>{{ space()?.name || ('spaceManagement.details' | translate) }}</h1>
+  <div class="actions">
+    <a class="ds-button ds-button--secondary" routerLink="/spaces">{{ 'monitoringReal.back' | translate }}</a>
+    <button class="ds-button ds-button--secondary" type="button" [disabled]="loading() || saving()" (click)="load()">
+      {{ 'monitoringReal.refresh' | translate }}
+    </button>
+  </div>
+</header>
+
+@if (message()) {
+  <p role="status">{{ message() | translate }}</p>
+}
+@if (loading()) {
+  <p role="status">{{ 'spaces.loading' | translate }}</p>
+} @else if (loadError()) {
+  <p role="alert">{{ 'spaces.loadError' | translate }}</p>
+} @else if (space(); as selected) {
+  <section class="ds-card">
+    <h2>{{ 'spaceManagement.linkedDevices' | translate }}</h2>
+    @if (sectionErrors().links) {
+      <p role="alert">{{ 'spaceManagement.sectionError' | translate }}</p>
+    } @else {
+      @if (sectionErrors().devices) {
+        <p role="alert">{{ 'spaceManagement.devicesError' | translate }}</p>
+      } @else if (availableDevices().length) {
+        <form [formGroup]="linkForm" (ngSubmit)="linkDevice()" class="form-grid">
+          <label class="field">
+            {{ 'monitoringReal.devices' | translate }}
+            <select class="ds-input" formControlName="device" required>
+              <option value="">{{ 'spaceManagement.selectDevice' | translate }}</option>
+              @for (device of availableDevices(); track device.id) {
+                <option [value]="device.id">{{ device.name }} ({{ device.id }})</option>
+              }
+            </select>
+          </label>
+          <label class="field">
+            {{ 'spaceManagement.deviceType' | translate }}
+            <input class="ds-input" formControlName="type" required>
+          </label>
+          <button class="ds-button ds-button--primary" [disabled]="saving() || linkForm.invalid" type="submit">
+            {{ 'spaceManagement.link' | translate }}
+          </button>
+        </form>
+      }
+      <ul class="entries">
+        @for (link of links(); track link.id) {
+          <li>
+            <div>
+              <strong>{{ deviceNames().get(link.deviceId) || link.deviceId }}</strong>
+              <p>{{ link.deviceType }} · {{ ('monitoringReal.deviceStatus.' + link.status) | translate }}</p>
+            </div>
+            @if (link.status === 'active') {
+              <button class="ds-button ds-button--secondary" [disabled]="saving()" type="button" (click)="deactivateLink(link)">
+                {{ 'spaceManagement.deactivateLink' | translate }}
+              </button>
+            }
+          </li>
+        } @empty {
+          <li>{{ 'spaceManagement.noLinks' | translate }}</li>
+        }
+      </ul>
+    }
+  </section>
+
+  <section class="ds-card">
+    <h2>{{ 'spaceManagement.reviews' | translate }}</h2>
+    @if (selected.status === 'active') {
+      <form [formGroup]="reviewForm" (ngSubmit)="addReview()" class="form-grid">
+        <label class="field">
+          {{ 'spaceManagement.rating' | translate }}
+          <input class="ds-input" type="number" formControlName="rating" min="1" max="5" step="1" required>
+        </label>
+        <label class="field">
+          {{ 'spaceManagement.comment' | translate }}
+          <textarea class="ds-input" formControlName="comment" rows="2"></textarea>
+        </label>
+        <button class="ds-button ds-button--primary" [disabled]="saving() || reviewForm.invalid" type="submit">
+          {{ 'spaceManagement.addReview' | translate }}
+        </button>
+      </form>
+    }
+    @if (sectionErrors().reviews) {
+      <p role="alert">{{ 'spaceManagement.sectionError' | translate }}</p>
+    } @else {
+      <ul class="entries">
+        @for (review of reviews(); track review.id) {
+          <li>
+            <div>
+              <strong>{{ review.rating }}/5</strong>
+              @if (review.comment) { <p>{{ review.comment }}</p> }
+            </div>
+            <time [attr.datetime]="review.createdAt">{{ review.createdAt | date:'short' }}</time>
+          </li>
+        } @empty {
+          <li>{{ 'spaceManagement.noReviews' | translate }}</li>
+        }
+      </ul>
+    }
+  </section>
+}

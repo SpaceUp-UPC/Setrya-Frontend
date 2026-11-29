@@ -85,4 +85,20 @@ describe('installation API integration', () => {
     http.expectOne(base + '/spaces/space-id').flush({ id: 'space-id', name: 'Demo' });
     expect((await assigned).name).toBe('Demo');
   });
+  it('deactivates the link by IoT device ID and publishes availability explicitly', async () => {
+    const link = firstValueFrom(spaceApi.deactivateLink('space-id', 'node 01'));
+    const unlink = http.expectOne({
+      method: 'PATCH',
+      url: base + '/spaces/space-id/devices/node%2001/deactivate'
+    });
+    expect(unlink.request.headers.get('Authorization')).toBe('Bearer iam-test-token');
+    unlink.flush(null, { status: 204, statusText: 'No Content' });
+    await link;
+
+    const publishing = firstValueFrom(spaceApi.publishSpace('space-id'));
+    const publish = http.expectOne({ method: 'PATCH', url: base + '/spaces/space-id/availability' });
+    expect(publish.request.body).toEqual({ active: true });
+    publish.flush(null, { status: 204, statusText: 'No Content' });
+    await publishing;
+  });
 });

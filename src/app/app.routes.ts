@@ -4,14 +4,20 @@ import { authGuard } from './contexts/identity-access/presentation/guards/auth.g
 import { roleGuard } from './contexts/identity-access/presentation/guards/role.guard';
 import { UserRole } from './contexts/identity-access/domain/enums/user-role';
 
+const loadAuthenticationPage = () => import(
+  './contexts/identity-access/presentation/pages/login-page/login-page'
+).then(m => m.LoginPage);
+
 export const routes: Routes = [
 
   {
     path: 'login',
-    loadComponent: () =>
-      import(
-        './contexts/identity-access/presentation/pages/login-page/login-page'
-      ).then(m => m.LoginPage)
+    loadComponent: loadAuthenticationPage
+  },
+  {
+    path: 'register',
+    data: { register: true },
+    loadComponent: loadAuthenticationPage
   },
 
   // Segmento 2: Implementadores
@@ -69,6 +75,13 @@ export const routes: Routes = [
           import(
             './contexts/iot-monitoring/presentation/pages/space-monitoring-page/space-monitoring-page'
           ).then(m => m.SpaceMonitoringPage)
+      },
+
+      {
+        path: 'spaces/:spaceId/details',
+        loadComponent: () => import(
+          './contexts/space-management/presentation/pages/space-details-page/space-details-page'
+        ).then(m => m.SpaceDetailsPage)
       },
 
       {

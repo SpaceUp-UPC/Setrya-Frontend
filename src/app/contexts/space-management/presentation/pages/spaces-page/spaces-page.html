@@ -9,6 +9,7 @@
     <button
       type="button"
       class="ds-button ds-button--primary"
+      [disabled]="isSaving()"
       (click)="toggleForm()">
       {{ (showCreateForm() ? 'spaces.cancel' : 'spaces.new')
         | translate }}
@@ -21,7 +22,7 @@
       [formGroup]="form"
       (ngSubmit)="createSpace()">
 
-      <h2>{{ 'spaces.createTitle' | translate }}</h2>
+      <h2>{{ (editingSpaceId() ? 'spaceManagement.edit' : 'spaces.createTitle') | translate }}</h2>
 
       <div class="form-grid">
 
@@ -90,7 +91,7 @@
         class="ds-button ds-button--accent"
         [disabled]="isSaving()">
 
-        {{ (isSaving() ? 'spaces.creating' : 'spaces.create')
+        {{ (isSaving() ? 'spaces.creating' : editingSpaceId() ? 'spaceManagement.save' : 'spaces.create')
           | translate }}
       </button>
     </form>
@@ -151,6 +152,26 @@
           </p>
 
           <div class="space-actions">
+            <button type="button" class="ds-button ds-button--secondary" [disabled]="isSaving()" (click)="editSpace(space)">
+              {{ 'spaceManagement.edit' | translate }}
+            </button>
+            @if (space.status === 'active') {
+              <button type="button" class="ds-button ds-button--secondary" [disabled]="isSaving()" (click)="changeStatus(space, 'pause')">
+                {{ 'spaceManagement.pause' | translate }}
+              </button>
+            } @else {
+              <button type="button" class="ds-button ds-button--secondary" [disabled]="isSaving()" (click)="changeStatus(space, 'publish')">
+                {{ 'spaceManagement.publish' | translate }}
+              </button>
+            }
+            @if (space.status !== 'unavailable') {
+              <button type="button" class="ds-button ds-button--secondary" [disabled]="isSaving()" (click)="changeStatus(space, 'deactivate')">
+                {{ 'spaceManagement.deactivate' | translate }}
+              </button>
+            }
+            <a class="ds-button ds-button--secondary" [routerLink]="['/spaces', space.id, 'details']">
+              {{ 'spaceManagement.details' | translate }}
+            </a>
             <a
               class="ds-button ds-button--secondary"
               [routerLink]="['/spaces', space.id, 'monitoring']">

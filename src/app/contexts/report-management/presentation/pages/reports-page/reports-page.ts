@@ -136,8 +136,16 @@ export class ReportsPage implements OnInit {
       this.reports.update(items => items.map(item => item.id === result.id ? result : item));
       this.message.set('reports.generated');
     } catch {
-      this.message.set('reports.generateError');
-      await this.loadReports();
+      try {
+        const updated = await firstValueFrom(this.api.getReport(report.id));
+        if (updated.spaceId === this.spaceId() && updated.requesterId === this.session.currentUser()?.email) {
+          this.reports.update(items => items.map(item => item.id === updated.id ? updated : item));
+        }
+        this.message.set(updated.status === 'READY' ? 'reports.generated' : 'reports.generateError');
+      } catch {
+        this.message.set('reports.generateError');
+        await this.loadReports();
+      }
     } finally {
       this.working.set(false);
     }

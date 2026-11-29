@@ -478,3 +478,12 @@ mat-form-field {
   }
 
 }
+.auth-link {
+  margin: 1rem 0 0;
+  text-align: center;
+}
+
+.auth-link a {
+  color: var(--color-primary);
+  font-weight: 600;
+}
