@@ -199,6 +199,34 @@
     }
   },
 
+  "spaceManagement": {
+    "edit": "Editar espacio",
+    "save": "Guardar cambios",
+    "pause": "Pausar",
+    "publish": "Publicar",
+    "deactivate": "Dar de baja",
+    "confirmDeactivate": "¿Dar de baja el espacio «{{name}}»?",
+    "updated": "Espacio actualizado.",
+    "updateError": "No se pudo guardar el cambio. Actualiza para revisar el estado.",
+    "details": "Dispositivos y reseñas",
+    "linkedDevices": "Dispositivos vinculados al espacio",
+    "selectDevice": "Selecciona un dispositivo",
+    "deviceType": "Tipo de dispositivo",
+    "link": "Vincular dispositivo",
+    "linked": "Dispositivo vinculado.",
+    "deactivateLink": "Desactivar vínculo",
+    "linkDeactivated": "Vínculo desactivado.",
+    "noLinks": "Todavía no hay dispositivos vinculados.",
+    "reviews": "Reseñas del espacio",
+    "rating": "Calificación (1 a 5)",
+    "comment": "Comentario (opcional)",
+    "addReview": "Publicar reseña",
+    "reviewSaved": "Reseña publicada.",
+    "noReviews": "Todavía no hay reseñas.",
+    "sectionError": "No se pudo cargar esta sección. Puedes actualizar para volver a intentarlo.",
+    "devicesError": "No se pudieron cargar los dispositivos de IoT Monitoring."
+  },
+
   "spaces": {
     "title": "Mis espacios",
     "viewMonitoring": "Ver monitoreo",

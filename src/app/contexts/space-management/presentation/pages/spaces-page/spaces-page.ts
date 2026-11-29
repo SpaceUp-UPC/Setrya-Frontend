@@ -1,11 +1,12 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
 import {
   FormBuilder,
   ReactiveFormsModule,
   Validators
 } from '@angular/forms';
 
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import { AuthSessionService } from
   '../../../../identity-access/application/services/auth-session.service';
@@ -15,7 +16,7 @@ import { SpaceApiService } from
 
 import {
   Space,
-  CreateSpaceRequest
+  SpaceFields
 } from '../../../domain/models/space';
 
 import { RouterLink } from '@angular/router';
@@ -31,11 +32,13 @@ export class SpacesPage implements OnInit {
   private readonly api = inject(SpaceApiService);
   private readonly session = inject(AuthSessionService);
   private readonly fb = inject(FormBuilder);
+  private readonly translate = inject(TranslateService);
 
   readonly spaces = signal<Space[]>([]);
   readonly isLoading = signal(false);
   readonly isSaving = signal(false);
   readonly showCreateForm = signal(false);
+  readonly editingSpaceId = signal<string | null>(null);
   readonly errorKey = signal<string | null>(null);
   readonly successKey = signal<string | null>(null);
 
@@ -86,9 +89,48 @@ export class SpacesPage implements OnInit {
   }
 
   toggleForm(): void {
-    this.showCreateForm.update(value => !value);
+    this.showCreateForm.set(!this.showCreateForm());
+    this.editingSpaceId.set(null);
+    this.form.reset();
     this.errorKey.set(null);
     this.successKey.set(null);
+  }
+
+  editSpace(space: Space): void {
+    if (this.isSaving()) return;
+    this.editingSpaceId.set(space.id);
+    this.form.reset({
+      name: space.name,
+      description: space.description,
+      ...space.location,
+      ...space.dimensions
+    });
+    this.showCreateForm.set(true);
+    this.errorKey.set(null);
+    this.successKey.set(null);
+  }
+
+  async changeStatus(space: Space, action: 'pause' | 'publish' | 'deactivate'): Promise<void> {
+    if (this.isSaving() || this.isLoading()) return;
+    if (action === 'deactivate' &&
+        !window.confirm(this.translate.instant('spaceManagement.confirmDeactivate', { name: space.name }))) return;
+
+    this.isSaving.set(true);
+    this.errorKey.set(null);
+    this.successKey.set(null);
+    try {
+      switch (action) {
+        case 'pause': await firstValueFrom(this.api.pauseSpace(space.id)); break;
+        case 'publish': await firstValueFrom(this.api.publishSpace(space.id)); break;
+        case 'deactivate': await firstValueFrom(this.api.deactivateSpace(space.id)); break;
+      }
+      this.successKey.set('spaceManagement.updated');
+      this.loadSpaces();
+    } catch {
+      this.errorKey.set('spaceManagement.updateError');
+    } finally {
+      this.isSaving.set(false);
+    }
   }
 
   createSpace(): void {
@@ -110,8 +152,7 @@ export class SpacesPage implements OnInit {
 
     const values = this.form.getRawValue();
 
-    const request: CreateSpaceRequest = {
-      ownerId: String(user.id),
+    const request: SpaceFields = {
       name: values.name.trim(),
       description: values.description.trim(),
       location: {
@@ -139,17 +180,20 @@ export class SpacesPage implements OnInit {
     this.errorKey.set(null);
     this.successKey.set(null);
 
-    this.api.createSpace(request).subscribe({
+    const id = this.editingSpaceId();
+    const operation = id ? this.api.updateSpace(id, request) : this.api.createSpace({ ...request, ownerId: String(user.id) });
+    operation.subscribe({
       next: () => {
         this.isSaving.set(false);
         this.showCreateForm.set(false);
+        this.editingSpaceId.set(null);
         this.form.reset();
-        this.successKey.set('spaces.created');
+        this.successKey.set(id ? 'spaceManagement.updated' : 'spaces.created');
         this.loadSpaces();
       },
       error: () => {
         this.isSaving.set(false);
-        this.errorKey.set('spaces.createError');
+        this.errorKey.set(id ? 'spaceManagement.updateError' : 'spaces.createError');
       }
     });
   }

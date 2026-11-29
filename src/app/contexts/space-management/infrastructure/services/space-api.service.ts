@@ -15,7 +15,10 @@ import {
 
 import {
   Space,
-  CreateSpaceRequest
+  CreateSpaceRequest,
+  LinkedDevice,
+  SpaceFields,
+  SpaceReview
 } from '../../domain/models/space';
 
 @Injectable({
@@ -82,6 +85,56 @@ export class SpaceApiService {
     }));
   }
 
+  updateSpace(id: string, fields: SpaceFields): Observable<Space> {
+    return defer(() => this.http.put<Space>(this.url(this.spacePath(id)), fields, {
+      headers: this.headers()
+    }));
+  }
+
+  pauseSpace(id: string): Observable<void> {
+    return defer(() => this.http.patch<void>(this.url(this.spacePath(id) + '/pause'), null, {
+      headers: this.headers()
+    }));
+  }
+
+  publishSpace(id: string): Observable<void> {
+    return defer(() => this.http.patch<void>(this.url(this.spacePath(id) + '/availability'), { active: true }, {
+      headers: this.headers()
+    }));
+  }
+
+  deactivateSpace(id: string): Observable<void> {
+    return defer(() => this.http.delete<void>(this.url(this.spacePath(id)), { headers: this.headers() }));
+  }
+
+  listLinkedDevices(id: string): Observable<LinkedDevice[]> {
+    return this.list<LinkedDevice>(this.spacePath(id) + '/devices');
+  }
+
+  linkDevice(id: string, deviceId: string, deviceType: string): Observable<LinkedDevice> {
+    return defer(() => this.http.post<LinkedDevice>(
+      this.url(this.spacePath(id) + '/devices'), { deviceId, deviceType }, { headers: this.headers() }
+    ));
+  }
+
+  deactivateLink(id: string, deviceId: string): Observable<void> {
+    return defer(() => this.http.patch<void>(
+      this.url(this.spacePath(id) + `/devices/${encodeURIComponent(deviceId)}/deactivate`),
+      null,
+      { headers: this.headers() }
+    ));
+  }
+
+  listReviews(id: string): Observable<SpaceReview[]> {
+    return this.list<SpaceReview>(this.spacePath(id) + '/reviews');
+  }
+
+  addReview(id: string, rating: number, comment: string): Observable<SpaceReview> {
+    return defer(() => this.http.post<SpaceReview>(
+      this.url(this.spacePath(id) + '/reviews'), { rating, comment }, { headers: this.headers() }
+    ));
+  }
+
   listInstallations(): Observable<ClientInstallations[]> {
     return this.list<ClientInstallations>('/implementers/me/installations');
   }
@@ -117,6 +170,10 @@ export class SpaceApiService {
   private url(path: string): string {
     if (!this.baseUrl) throw new Error('SPACE_API_NOT_CONFIGURED');
     return this.baseUrl + path;
+  }
+
+  private spacePath(id: string): string {
+    return `/spaces/${encodeURIComponent(id)}`;
   }
 
   private headers(): HttpHeaders {

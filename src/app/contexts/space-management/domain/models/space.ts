@@ -26,10 +26,27 @@ export interface Space {
   updatedAt: string;
 }
 
-export interface CreateSpaceRequest {
-  ownerId: string;
+export interface SpaceFields {
   name: string;
   description: string;
   location: SpaceLocation;
   dimensions: SpaceDimensions;
+}
+
+export interface CreateSpaceRequest extends SpaceFields {
+  ownerId: string;
+}
+
+export interface LinkedDevice {
+  id: string;
+  deviceId: string;
+  deviceType: string;
+  status: 'active' | 'inactive';
+}
+
+export interface SpaceReview {
+  id: string;
+  rating: number;
+  comment: string;
+  createdAt: string;
 }

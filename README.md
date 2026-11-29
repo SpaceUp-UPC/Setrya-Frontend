@@ -22,6 +22,12 @@ Report Management debe usar el mismo secreto JWT que IAM. Para obtener lecturas 
 
 ### Probar una instalación
 
-1. Ingresa como propietario, crea un espacio y envía una solicitud a un implementador desde **Solicitudes de instalación**.
+1. En **Crear cuenta**, registra una cuenta de propietario y otra de implementador. Ingresa como propietario, crea un espacio y envía una solicitud desde **Solicitudes de instalación**.
 2. Ingresa como ese implementador y acepta la solicitud. Space Management registra la instalación asociada al cliente y al espacio.
 3. Abre el monitoreo de la instalación. Los dispositivos, lecturas y alertas se consultan en IoT Monitoring con el mismo `spaceId`.
+
+### Rutas de uso interno
+
+- Las rutas de diagnóstico y documentación se consultan en cada servicio. El Edge envía la telemetría por MQTT, e IoT Monitoring conserva su endpoint HTTP de ingestión para integraciones.
+- Space Management ofrece la ruta de compatibilidad de proyectos para Payment. La interfaz consulta las facturas del usuario autenticado y el historial por espacio.
+- La UI deja los comandos de actuadores, la validación que dispara acciones en el Edge y los cambios de umbrales fuera de los flujos de usuario. IoT Monitoring todavía requiere autorización por espacio para esas operaciones. El Edge aplica su perfil local.

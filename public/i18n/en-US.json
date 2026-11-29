@@ -199,6 +199,34 @@
     }
   },
 
+  "spaceManagement": {
+    "edit": "Edit space",
+    "save": "Save changes",
+    "pause": "Pause",
+    "publish": "Publish",
+    "deactivate": "Deactivate space",
+    "confirmDeactivate": "Deactivate the space “{{name}}”?",
+    "updated": "Space updated.",
+    "updateError": "Could not save the change. Refresh to check the status.",
+    "details": "Devices and reviews",
+    "linkedDevices": "Devices linked to this space",
+    "selectDevice": "Select a device",
+    "deviceType": "Device type",
+    "link": "Link device",
+    "linked": "Device linked.",
+    "deactivateLink": "Deactivate link",
+    "linkDeactivated": "Link deactivated.",
+    "noLinks": "No devices are linked yet.",
+    "reviews": "Space reviews",
+    "rating": "Rating (1 to 5)",
+    "comment": "Comment (optional)",
+    "addReview": "Publish review",
+    "reviewSaved": "Review published.",
+    "noReviews": "There are no reviews yet.",
+    "sectionError": "Could not load this section. Refresh to try again.",
+    "devicesError": "Could not load the IoT Monitoring devices."
+  },
+
   "spaces": {
     "title": "My spaces",
     "viewMonitoring": "View monitoring",

@@ -78,6 +78,13 @@ export const routes: Routes = [
       },
 
       {
+        path: 'spaces/:spaceId/details',
+        loadComponent: () => import(
+          './contexts/space-management/presentation/pages/space-details-page/space-details-page'
+        ).then(m => m.SpaceDetailsPage)
+      },
+
+      {
         path: 'dashboard',
         loadComponent: () =>
           import(

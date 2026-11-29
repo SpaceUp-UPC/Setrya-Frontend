@@ -54,6 +54,12 @@
   min-width: 0;
 }
 
+.space-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
 .space-heading {
   display: flex;
   align-items: flex-start;
