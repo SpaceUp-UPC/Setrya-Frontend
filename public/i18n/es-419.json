@@ -130,6 +130,9 @@
   },
 
   "payments": {
+    "recoverInvoice": "Recuperar factura",
+    "invoiceRecovered": "La factura está disponible en Mis facturas.",
+    "invoiceRecoveryError": "No se pudo verificar la emisión de la factura. Revisa Mis facturas antes de reintentar.",
     "title": "Pagos y facturas",
     "subtitle": "Inicia pagos de prueba por espacio y descarga tus facturas.",
     "projectPayments": "Pagos por espacio",

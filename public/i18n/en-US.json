@@ -130,6 +130,9 @@
   },
 
   "payments": {
+    "recoverInvoice": "Recover invoice",
+    "invoiceRecovered": "The invoice is available in My invoices.",
+    "invoiceRecoveryError": "Invoice issuance could not be verified. Check My invoices before trying again.",
     "title": "Payments and invoices",
     "subtitle": "Start test payments for your spaces and download your invoices.",
     "projectPayments": "Payments by space",

@@ -24,6 +24,12 @@ export class ReportApiService {
     }));
   }
 
+  getReport(id: string): Observable<Report> {
+    return defer(() => this.http.get<Report>(this.url(`/reports/${encodeURIComponent(id)}`), {
+      headers: this.headers()
+    }));
+  }
+
   generate(id: string): Observable<Report> {
     return defer(() => this.http.post<Report>(
       this.url(`/reports/${encodeURIComponent(id)}/generate`),

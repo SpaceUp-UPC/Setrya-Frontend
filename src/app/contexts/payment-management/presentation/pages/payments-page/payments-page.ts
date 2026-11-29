@@ -1,5 +1,5 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -28,6 +28,7 @@ export class PaymentsPage implements OnInit {
   readonly projectId = signal('');
   readonly payments = signal<Payment[]>([]);
   readonly invoices = signal<Invoice[]>([]);
+  readonly invoicedPaymentIds = computed(() => new Set(this.invoices().map(invoice => invoice.paymentId)));
   readonly amount = new FormControl<number | null>(null, [
     Validators.required,
     Validators.min(0),
@@ -126,7 +127,37 @@ export class PaymentsPage implements OnInit {
       if (result.status === 'COMPLETED') await this.loadInvoices();
     } catch {
       this.paymentMessage.set('payments.confirmError');
-      await Promise.all([this.loadPayments(), this.loadInvoices()]);
+      await Promise.all([this.refreshPayment(payment), this.loadInvoices()]);
+    } finally {
+      this.saving.set(false);
+    }
+  }
+
+  private async refreshPayment(payment: Payment): Promise<void> {
+    try {
+      const updated = await firstValueFrom(this.api.getPayment(payment.id));
+      if (updated.projectId === this.projectId() && updated.payerUsername === this.session.currentUser()?.email) {
+        this.payments.update(items => items.map(item => item.id === updated.id ? updated : item));
+      }
+    } catch {
+      await this.loadPayments();
+    }
+  }
+
+  async recoverInvoice(payment: Payment): Promise<void> {
+    if (this.saving() || this.invoicesLoading() || this.invoicesError() || payment.status !== 'COMPLETED' ||
+        payment.projectId !== this.projectId() || payment.payerUsername !== this.session.currentUser()?.email ||
+        this.invoicedPaymentIds().has(payment.id)) return;
+
+    this.saving.set(true);
+    this.paymentMessage.set('');
+    try {
+      await firstValueFrom(this.api.issueInvoice(payment.id));
+      await this.loadInvoices();
+      this.paymentMessage.set(this.invoicesError() ? 'payments.invoicesError' : 'payments.invoiceRecovered');
+    } catch {
+      this.paymentMessage.set('payments.invoiceRecoveryError');
+      await this.loadInvoices();
     } finally {
       this.saving.set(false);
     }
