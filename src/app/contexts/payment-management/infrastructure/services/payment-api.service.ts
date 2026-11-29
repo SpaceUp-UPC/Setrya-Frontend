@@ -24,6 +24,18 @@ export class PaymentApiService {
     }));
   }
 
+  getPayment(id: string): Observable<Payment> {
+    return defer(() => this.http.get<Payment>(this.url(`/payments/${encodeURIComponent(id)}`), {
+      headers: this.headers()
+    }));
+  }
+
+  issueInvoice(paymentId: string): Observable<Invoice> {
+    return defer(() => this.http.post<Invoice>(this.url('/invoices'), { paymentId }, {
+      headers: this.headers()
+    }));
+  }
+
   confirm(paymentId: string): Observable<Payment> {
     return defer(() => this.http.post<Payment>(
       this.url(`/payments/${encodeURIComponent(paymentId)}/confirm`),

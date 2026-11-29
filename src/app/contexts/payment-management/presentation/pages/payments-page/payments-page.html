@@ -74,6 +74,10 @@
                   <button type="button" class="ds-button ds-button--primary" [disabled]="saving()"
                     (click)="confirm(payment)">{{ 'payments.confirm' | translate }}</button>
                 }
+                @if (payment.status === 'COMPLETED' && !invoicesLoading() && !invoicesError() && !invoicedPaymentIds().has(payment.id)) {
+                  <button type="button" class="ds-button ds-button--secondary" [disabled]="saving()"
+                    (click)="recoverInvoice(payment)">{{ 'payments.recoverInvoice' | translate }}</button>
+                }
               </div>
             </li>
           } @empty {
