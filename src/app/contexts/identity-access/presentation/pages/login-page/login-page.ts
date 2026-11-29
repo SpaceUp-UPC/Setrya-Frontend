@@ -7,7 +7,7 @@ import {
   Validators
 } from '@angular/forms';
 
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -22,12 +22,14 @@ import {
 import { LoginUseCase } from '../../../application/use-cases/login.use-case';
 import { AuthSessionService } from '../../../application/services/auth-session.service';
 import { UserRole } from '../../../domain/enums/user-role';
+import { AuthRepository } from '../../../domain/repositories/auth.repository';
 
 @Component({
   selector: 'app-login-page',
 
   imports: [
     ReactiveFormsModule,
+    RouterLink,
     MatButtonModule,
     MatCardModule,
     MatFormFieldModule,
@@ -43,12 +45,17 @@ export class LoginPage {
   private readonly formBuilder = inject(FormBuilder);
 
   private readonly loginUseCase = inject(LoginUseCase);
+  private readonly auth = inject(AuthRepository);
 
   private readonly session = inject(AuthSessionService);
 
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
   readonly translate = inject(TranslateService);
+  readonly registering = this.route.snapshot.data['register'] === true;
+  readonly registered = this.route.snapshot.queryParamMap.get('registered') === '1';
+  readonly roles = [UserRole.HOME_OWNER, UserRole.IMPLEMENTER];
 
   readonly isLoading = signal(false);
 
@@ -71,6 +78,13 @@ export class LoginPage {
       ]
     ]
 
+  });
+
+  readonly registrationForm = this.formBuilder.nonNullable.group({
+    name: ['', Validators.required],
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', [Validators.required, Validators.minLength(8)]],
+    role: this.formBuilder.nonNullable.control<UserRole>(UserRole.HOME_OWNER)
   });
 
   changeLanguage(
@@ -133,7 +147,7 @@ export class LoginPage {
 
           if (error instanceof HttpErrorResponse) {
 
-            if (error.status === 401 || error.status === 403) {
+            if ([401, 403, 404].includes(error.status)) {
               this.errorKey.set('login.invalidCredentials');
               return;
             }
@@ -153,4 +167,28 @@ export class LoginPage {
 
   }
 
+  register(): void {
+    if (this.isLoading()) return;
+    const fields = this.registrationForm.getRawValue();
+    if (this.registrationForm.invalid || !fields.name.trim() || !this.roles.includes(fields.role)) {
+      this.registrationForm.markAllAsTouched();
+      this.errorKey.set('register.invalidForm');
+      return;
+    }
+
+    this.isLoading.set(true);
+    this.errorKey.set(null);
+    this.auth.register(fields).subscribe({
+      next: () => {
+        this.registrationForm.reset();
+        this.isLoading.set(false);
+        void this.router.navigate(['/login'], { queryParams: { registered: '1' } });
+      },
+      error: (error: unknown) => {
+        this.isLoading.set(false);
+        const status = error instanceof HttpErrorResponse ? error.status : null;
+        this.errorKey.set(status === 0 ? 'login.connectionError' : 'register.error');
+      }
+    });
+  }
 }

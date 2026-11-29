@@ -32,6 +32,23 @@
     "alertFilters": "Alert filters"
   },
 
+  "register": {
+    "title": "Create account",
+    "subtitle": "Sign up with the role you will use in Setrya.",
+    "name": "Name",
+    "passwordHint": "Use at least 8 characters.",
+    "role": "Account type",
+    "roles": {
+      "HOME_OWNER": "Home owner",
+      "IMPLEMENTER": "Implementer"
+    },
+    "saving": "Creating account…",
+    "back": "I already have an account",
+    "created": "Your account was created. You can now sign in.",
+    "invalidForm": "Enter your name, email and a password of at least 8 characters.",
+    "error": "Could not create the account. If you already used this email, try signing in."
+  },
+
   "login": {
     "title": "Sign in",
     "subtitle": "Enter your information to access your account.",

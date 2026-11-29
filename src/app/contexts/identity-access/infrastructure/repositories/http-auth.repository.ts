@@ -13,6 +13,7 @@ import { AuthRepository } from '../../domain/repositories/auth.repository';
 import { LoginCredentials } from '../../domain/models/login-credentials';
 import { AuthenticatedSession } from '../../domain/models/authenticated-session';
 import { UserRole } from '../../domain/enums/user-role';
+import { Registration } from '../../domain/models/registration';
 
 interface IamSignInResponse {
   id: number;
@@ -29,6 +30,19 @@ export class HttpAuthRepository extends AuthRepository {
 
   private readonly iamApiUrl =
     environment.iamApiUrl.replace(/\/+$/, '');
+
+  register(registration: Registration): Observable<void> {
+    if (!this.iamApiUrl) {
+      return throwError(() => new Error('IAM_NOT_CONFIGURED'));
+    }
+
+    return this.http.post<void>(`${this.iamApiUrl}/api/v1/authentication/sign-up`, {
+      email: registration.email.trim(),
+      username: registration.name.trim(),
+      password: registration.password,
+      roles: [registration.role]
+    }).pipe(map(() => undefined));
+  }
 
   login(
     credentials: LoginCredentials

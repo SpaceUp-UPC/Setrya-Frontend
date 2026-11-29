@@ -32,6 +32,23 @@
     "alertFilters": "Filtros de alertas"
   },
 
+  "register": {
+    "title": "Crear cuenta",
+    "subtitle": "Regístrate con el rol que usarás en Setrya.",
+    "name": "Nombre",
+    "passwordHint": "Usa al menos 8 caracteres.",
+    "role": "Tipo de cuenta",
+    "roles": {
+      "HOME_OWNER": "Propietario",
+      "IMPLEMENTER": "Implementador"
+    },
+    "saving": "Creando cuenta…",
+    "back": "Ya tengo una cuenta",
+    "created": "Tu cuenta se creó. Ya puedes iniciar sesión.",
+    "invalidForm": "Completa el nombre, el correo y una contraseña de al menos 8 caracteres.",
+    "error": "No se pudo crear la cuenta. Si ya usaste ese correo, intenta iniciar sesión."
+  },
+
   "login": {
     "title": "Iniciar sesión",
     "subtitle": "Ingresa tus datos para acceder a tu cuenta.",
